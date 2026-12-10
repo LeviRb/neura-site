@@ -9,7 +9,7 @@ function say(t,err){msg.textContent=t;msg.classList.toggle('error',!!err);}
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 document.getElementById('forgot').onclick=()=>setMode('recover');
 document.getElementById('back').onclick=()=>setMode('login');
-const ERR={'Invalid login credentials':'E-mail ou senha incorretos.','User already registered':'Este e-mail já está cadastrado.','Email not confirmed':'Confirme seu e-mail antes de entrar.'};
+const ERR={'email rate limit exceeded':'Limite de envio de e-mails atingido. Aguarde alguns minutos e tente de novo.','Invalid login credentials':'E-mail ou senha incorretos.','User already registered':'Este e-mail já está cadastrado.','Email not confirmed':'Confirme seu e-mail antes de entrar.'};
 if(!sb){document.getElementById('auth-setup').hidden=false;btn.disabled=true;}
 else{
   sb.auth.getSession().then(({data})=>{if(data.session&&!location.hash.includes('type=recovery'))location.replace('painel.html');});
