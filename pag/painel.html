@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="painel.css">
 </head>
-<body>
+<body class="auth-pending">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
@@ -34,6 +34,16 @@
       <symbol id="i-marketing" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6L7 10H4zM17.5 9.5a3.5 3.5 0 0 1 0 5"/></symbol>
       <symbol id="i-finance" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M3.5 10h17M15 14.5h2.5M6.5 6l1.5-2.5h8L17.5 6"/></symbol>
       <symbol id="i-operations" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.5"/><path d="M10 6.75h4.25A2.75 2.75 0 0 1 17 9.5V14"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 18l-1.5 3 4-1.5H18a2.5 2.5 0 0 0 2.5-2.5V7A2.5 2.5 0 0 0 18 4.5H6A2.5 2.5 0 0 0 3.5 7v8.5"/></symbol>
+      <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+      <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
+      <symbol id="i-like" viewBox="0 0 24 24"><path d="M7.5 10.5v9h-3v-9h3zM7.5 10.5L11 3.5a2 2 0 0 1 2.5 2.4L12.8 9.5H18a2 2 0 0 1 2 2.4l-1.4 6A2 2 0 0 1 16.6 19.5H7.5"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8L12 3.5z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H14M10 12h10.5M17 8.5l3.5 3.5-3.5 3.5"/></symbol>
     </defs>
   </svg>
 
@@ -50,15 +60,19 @@
       <button class="nav-item active" data-view="overview" title="Visão geral"><span><svg class="i"><use href="#i-grid"/></svg></span> Visão geral</button>
       <button class="nav-item" data-view="agents" title="Meus agentes"><span><svg class="i"><use href="#i-bot"/></svg></span> Meus agentes <b class="nav-count">3</b></button>
       <button class="nav-item" data-view="dashboard" title="Dashboard e dados"><span><svg class="i"><use href="#i-chart"/></svg></span> Dashboard e dados</button>
+      <button class="nav-item" data-view="chat" title="Central de comando"><span><svg class="i"><use href="#i-chat"/></svg></span> Central de comando</button>
     </nav>
     <div class="nav-label tools-label">GESTÃO</div>
     <nav class="side-nav">
       <button class="nav-item" data-view="activity" title="Histórico de atividades"><span><svg class="i"><use href="#i-clock"/></svg></span> Histórico de atividades</button>
       <button class="nav-item" data-view="settings" title="Configurações"><span><svg class="i"><use href="#i-sliders"/></svg></span> Configurações</button>
+      <button class="nav-item" data-view="memory" title="Memória"><span><svg class="i"><use href="#i-brain"/></svg></span> Memória</button>
+      <button class="nav-item" data-view="profile" title="Meu perfil"><span><svg class="i"><use href="#i-user"/></svg></span> Meu perfil</button>
+      <button class="nav-item" data-view="admin" title="Administração" hidden><span><svg class="i"><use href="#i-shield"/></svg></span> Administração</button>
     </nav>
     <div class="sidebar-bottom">
       <div class="help-card"><div class="help-icon"><svg class="i"><use href="#i-help"/></svg></div><strong>Precisa de ajuda?</strong><p>Converse com o suporte da Neura.</p><a href="mailto:suporte@neura.ai">Acessar suporte <svg class="i"><use href="#i-external"/></svg></a></div>
-      <div class="profile"><div class="profile-avatar">LB</div><div><strong>Levi Bentes</strong><small>Administrador</small></div><span><svg class="i"><use href="#i-more"/></svg></span></div>
+      <div class="profile"><div class="profile-avatar">LB</div><div><strong>Levi Bentes</strong><small>Administrador</small></div><button class="icon-button logout" id="logout" aria-label="Sair" title="Sair"><svg class="i"><use href="#i-logout"/></svg></button></div>
     </div>
   </aside>
 
@@ -76,9 +90,9 @@
 
       <div class="summary-grid">
         <article class="summary-card"><div class="summary-top"><span>Agentes ativos</span><span class="summary-icon green"><svg class="i"><use href="#i-bot"/></svg></span></div><strong>03 <small>/ 03</small></strong><div class="summary-foot"><i class="tiny-dot"></i> Todos trabalhando normalmente</div></article>
-        <article class="summary-card"><div class="summary-top"><span>Tarefas concluídas</span><span class="summary-icon purple"><svg class="i"><use href="#i-check"/></svg></span></div><strong>128</strong><div class="summary-foot"><b>+18,4%</b> em relação ao mês passado</div></article>
-        <article class="summary-card"><div class="summary-top"><span>Tempo economizado</span><span class="summary-icon orange"><svg class="i"><use href="#i-clock"/></svg></span></div><strong>42h <small>30min</small></strong><div class="summary-foot">Tempo devolvido à sua equipe</div></article>
-        <article class="summary-card"><div class="summary-top"><span>Processos automatizados</span><span class="summary-icon blue"><svg class="i"><use href="#i-bolt"/></svg></span></div><strong>76%</strong><div class="progress-track"><span style="width:76%"></span></div></article>
+        <article class="summary-card"><div class="summary-top"><span>Respostas entregues</span><span class="summary-icon purple"><svg class="i"><use href="#i-check"/></svg></span></div><strong id="o-total">—</strong><div class="summary-foot">Últimos 30 dias</div></article>
+        <article class="summary-card"><div class="summary-top"><span>Conversas</span><span class="summary-icon orange"><svg class="i"><use href="#i-chat"/></svg></span></div><strong id="o-conv">—</strong><div class="summary-foot">No seu histórico</div></article>
+        <article class="summary-card"><div class="summary-top"><span>Aprovação das respostas</span><span class="summary-icon blue"><svg class="i"><use href="#i-like"/></svg></span></div><strong id="o-rate">—</strong><div class="progress-track"><span id="o-rate-bar" style="width:0"></span></div></article>
       </div>
 
       <div class="section-title-row"><div><div class="overline">SUA EQUIPE DIGITAL</div><h2>Agentes por setor</h2><p>Cada agente tem uma função e trabalha conectado aos objetivos da empresa.</p></div><button class="subtle-button" data-go="agents">Ver todos os agentes <svg class="i"><use href="#i-right"/></svg></button></div>
@@ -88,21 +102,21 @@
           <div class="agent-card-top"><div class="agent-icon marketing-icon"><svg class="i"><use href="#i-marketing"/></svg></div><div class="agent-id"><h3>Agente de Marketing</h3><span class="agent-dept">Setor de Marketing</span></div><span class="agent-status"><i></i> Online</span></div>
           <p>Planeja conteúdos, cria campanhas e analisa o desempenho da comunicação.</p>
           <dl class="agent-meta"><div><dt>Especialidade</dt><dd>Conteúdo e campanhas</dd></div></dl>
-          <div class="agent-task"><span>ÚLTIMA ATIVIDADE</span><strong>Calendário de conteúdo atualizado</strong></div>
+          <div class="agent-task"><span>ÚLTIMA ATIVIDADE</span><strong>Sem atividade ainda</strong></div>
           <button class="agent-open">Abrir agente <svg class="i"><use href="#i-external"/></svg></button>
         </article>
         <article class="agent-card sector-finance" data-agent="finance">
           <div class="agent-card-top"><div class="agent-icon finance-icon"><svg class="i"><use href="#i-finance"/></svg></div><div class="agent-id"><h3>Agente Financeiro</h3><span class="agent-dept">Setor Financeiro</span></div><span class="agent-status"><i></i> Online</span></div>
           <p>Organiza informações financeiras, acompanha indicadores e prepara relatórios.</p>
           <dl class="agent-meta"><div><dt>Especialidade</dt><dd>Relatórios e indicadores</dd></div></dl>
-          <div class="agent-task"><span>ÚLTIMA ATIVIDADE</span><strong>Resumo financeiro preparado</strong></div>
+          <div class="agent-task"><span>ÚLTIMA ATIVIDADE</span><strong>Sem atividade ainda</strong></div>
           <button class="agent-open">Abrir agente <svg class="i"><use href="#i-external"/></svg></button>
         </article>
         <article class="agent-card sector-operations" data-agent="operations">
           <div class="agent-card-top"><div class="agent-icon operations-icon"><svg class="i"><use href="#i-operations"/></svg></div><div class="agent-id"><h3>Agente de Operações</h3><span class="agent-dept">Setor de Operações</span></div><span class="agent-status"><i></i> Online</span></div>
           <p>Mapeia processos, acompanha demandas e identifica oportunidades de otimização.</p>
           <dl class="agent-meta"><div><dt>Especialidade</dt><dd>Processos e fluxos</dd></div></dl>
-          <div class="agent-task"><span>ÚLTIMA ATIVIDADE</span><strong>Fluxo de tarefas revisado</strong></div>
+          <div class="agent-task"><span>ÚLTIMA ATIVIDADE</span><strong>Sem atividade ainda</strong></div>
           <button class="agent-open">Abrir agente <svg class="i"><use href="#i-external"/></svg></button>
         </article>
       </div>
@@ -110,21 +124,13 @@
       <div class="workspace-grid">
         <section class="chat-panel">
           <div class="panel-heading"><div><div class="overline">CENTRAL DE COMANDO</div><h2>Converse com sua equipe de IA</h2><p>Envie uma solicitação e deixe o agente certo cuidar dela.</p></div><span class="ai-badge"><svg class="i"><use href="#i-spark"/></svg> Neura AI</span></div>
-          <div class="chat-agent" id="chat-agent" aria-live="polite"><span class="message-avatar"><svg class="i"><use href="#i-spark"/></svg></span><div><small>Atendendo agora</small><strong id="chat-agent-name">Neura · Assistente central</strong></div><span class="agent-status"><i></i> Online</span></div>
-          <div class="chat-messages" id="chat-messages">
-            <div class="message assistant"><div class="message-avatar"><svg class="i"><use href="#i-spark"/></svg></div><div><span class="message-name">Neura · Assistente central</span><p>Olá, Levi! Sou o ponto de contato entre você e seus agentes. O que precisamos resolver hoje?</p></div></div>
-            <div class="suggestions"><button>Prepare um resumo da empresa</button><button>Analise nossas tarefas</button><button>Crie uma campanha</button></div>
-          </div>
-          <form class="chat-compose" id="chat-form"><input id="chat-input" type="text" placeholder="Digite uma solicitação para sua equipe..." autocomplete="off"><button type="submit" aria-label="Enviar mensagem"><svg class="i"><use href="#i-up"/></svg></button></form>
+          <div class="suggestions" id="quick-suggestions"><button>Prepare um resumo da empresa</button><button>Analise nossas tarefas</button><button>Crie uma campanha</button></div>
+          <form class="chat-compose" id="quick-form"><input id="quick-input" type="text" placeholder="Digite uma solicitação para sua equipe..." autocomplete="off" maxlength="8000"><button type="submit" aria-label="Enviar mensagem"><svg class="i"><use href="#i-up"/></svg></button></form>
           <div class="chat-caption">A IA pode cometer erros. Revise informações importantes antes de tomar decisões.</div>
         </section>
         <section class="activity-panel">
           <div class="panel-heading compact"><div><div class="overline">ACOMPANHAMENTO</div><h2>Atividade recente</h2></div><button class="more-button" aria-label="Mais opções"><svg class="i"><use href="#i-more"/></svg></button></div>
-          <div class="activity-list">
-            <div class="activity-item"><div class="activity-icon marketing-icon"><svg class="i"><use href="#i-marketing"/></svg></div><div><strong>Marketing</strong><p>Gerou 5 ideias para redes sociais</p><small>Há 12 minutos</small></div><span class="done">Concluído</span></div>
-            <div class="activity-item"><div class="activity-icon finance-icon"><svg class="i"><use href="#i-finance"/></svg></div><div><strong>Financeiro</strong><p>Atualizou o relatório mensal</p><small>Há 38 minutos</small></div><span class="done">Concluído</span></div>
-            <div class="activity-item"><div class="activity-icon operations-icon"><svg class="i"><use href="#i-operations"/></svg></div><div><strong>Operações</strong><p>Identificou 2 etapas otimizáveis</p><small>Há 1 hora</small></div><span class="review">Revisar</span></div>
-          </div>
+          <div class="activity-list" id="recent-activity"><p class="empty-state">Carregando…</p></div>
           <button class="activity-link" data-go="activity">Ver histórico completo <svg class="i"><use href="#i-right"/></svg></button>
         </section>
       </div>
@@ -144,13 +150,13 @@
     <section class="page-content alternate-view" id="dashboard-view" hidden>
       <div class="overline">INTELIGÊNCIA DO NEGÓCIO</div><h1>Dashboard e dados</h1><div class="view-head"><p class="view-intro">Acompanhe o impacto dos agentes e tenha uma visão consolidada da operação.</p>
         <div class="period-switch" role="group" aria-label="Período do dashboard"><button type="button" data-period="7" aria-pressed="true">7 dias</button><button type="button" data-period="30" aria-pressed="false">30 dias</button><button type="button" data-period="90" aria-pressed="false">90 dias</button></div></div>
-      <div class="summary-grid dashboard-metrics" aria-live="polite"><article class="summary-card"><div class="summary-top"><span>Demandas processadas</span><span class="summary-icon green"><svg class="i"><use href="#i-chart"/></svg></span></div><strong id="m-total">248</strong><div class="summary-foot"><b id="m-total-delta">+12%</b> <span class="m-period">vs. 7 dias anteriores</span></div></article><article class="summary-card"><div class="summary-top"><span>Taxa de conclusão</span><span class="summary-icon purple"><svg class="i"><use href="#i-check"/></svg></span></div><strong id="m-rate">94,2%</strong><div class="progress-track"><span id="m-rate-bar" style="width:94.2%"></span></div></article><article class="summary-card"><div class="summary-top"><span>Horas poupadas</span><span class="summary-icon orange"><svg class="i"><use href="#i-clock"/></svg></span></div><strong id="m-hours">42h</strong><div class="summary-foot">Estimativa no período</div></article></div>
+      <div class="summary-grid dashboard-metrics" aria-live="polite"><article class="summary-card"><div class="summary-top"><span>Demandas processadas</span><span class="summary-icon green"><svg class="i"><use href="#i-chart"/></svg></span></div><strong id="m-total">—</strong><div class="summary-foot"><b id="m-total-delta"></b> <span class="m-period">vs. 7 dias anteriores</span></div></article><article class="summary-card"><div class="summary-top"><span>Aprovação (curtidas)</span><span class="summary-icon purple"><svg class="i"><use href="#i-check"/></svg></span></div><strong id="m-rate">—</strong><div class="progress-track"><span id="m-rate-bar" style="width:0"></span></div></article><article class="summary-card"><div class="summary-top"><span>Tempo médio de resposta</span><span class="summary-icon orange"><svg class="i"><use href="#i-clock"/></svg></span></div><strong id="m-hours">—</strong><div class="summary-foot">Medido pelo servidor</div></article></div>
       <div class="data-grid"><section class="data-panel"><div class="panel-heading"><div><div class="overline">PRODUTIVIDADE</div><h2>Atividades por setor</h2></div><span class="period-label" id="chart-period">Últimos 7 dias</span></div><div class="bar-chart" id="bar-chart"><div class="chart-y" id="chart-y"><span>80</span><span>60</span><span>40</span><span>20</span><span>0</span></div><div class="chart-area" id="chart-area"><div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div></div><div class="chart-tooltip" id="chart-tooltip" role="status" hidden></div></div><div class="chart-legend"><button type="button" class="legend-toggle" data-series="0" aria-pressed="true"><i class="legend-a"></i> Marketing</button><button type="button" class="legend-toggle" data-series="1" aria-pressed="true"><i class="legend-b"></i> Financeiro</button><button type="button" class="legend-toggle" data-series="2" aria-pressed="true"><i class="legend-c"></i> Operações</button><span class="legend-hint">Clique para mostrar ou ocultar</span></div></section>
-      <section class="data-panel"><div class="panel-heading"><div><div class="overline">DISTRIBUIÇÃO</div><h2>Demandas por setor</h2></div></div><div class="donut-wrap"><div class="donut" id="donut"><div><strong id="donut-total">248</strong><small id="donut-label">Total</small></div></div></div><div class="distribution" id="distribution"><button type="button" data-series="0"><i class="legend-a"></i> Marketing <b>42%</b></button><button type="button" data-series="1"><i class="legend-b"></i> Financeiro <b>33%</b></button><button type="button" data-series="2"><i class="legend-c"></i> Operações <b>25%</b></button></div></section></div>
-      <div class="demo-warning">Dados ilustrativos para demonstração da interface. Conecte sua fonte de dados para exibir indicadores reais.</div>
+      <section class="data-panel"><div class="panel-heading"><div><div class="overline">DISTRIBUIÇÃO</div><h2>Demandas por setor</h2></div></div><div class="donut-wrap"><div class="donut" id="donut"><div><strong id="donut-total">0</strong><small id="donut-label">Total</small></div></div></div><div class="distribution" id="distribution"><button type="button" data-series="0"><i class="legend-a"></i> Marketing <b>—</b></button><button type="button" data-series="1"><i class="legend-b"></i> Financeiro <b>—</b></button><button type="button" data-series="2"><i class="legend-c"></i> Operações <b>—</b></button></div></section></div>
+      <div class="demo-warning" id="dash-note" hidden></div>
     </section>
 
-    <section class="page-content alternate-view" id="activity-view" hidden><div class="overline">RASTREABILIDADE</div><h1>Histórico de atividades</h1><p class="view-intro">Acompanhe as ações realizadas pelos agentes da sua empresa.</p><div class="data-panel history-panel"><div class="activity-list"><div class="activity-item"><div class="activity-icon marketing-icon"><svg class="i"><use href="#i-marketing"/></svg></div><div><strong>Marketing</strong><p>Gerou 5 ideias para redes sociais</p><small>Hoje, 09:18</small></div><span class="done">Concluído</span></div><div class="activity-item"><div class="activity-icon finance-icon"><svg class="i"><use href="#i-finance"/></svg></div><div><strong>Financeiro</strong><p>Atualizou o relatório mensal</p><small>Hoje, 08:52</small></div><span class="done">Concluído</span></div><div class="activity-item"><div class="activity-icon operations-icon"><svg class="i"><use href="#i-operations"/></svg></div><div><strong>Operações</strong><p>Identificou 2 etapas otimizáveis</p><small>Hoje, 08:20</small></div><span class="review">Revisar</span></div></div></div></section>
+    <section class="page-content alternate-view" id="activity-view" hidden><div class="overline">RASTREABILIDADE</div><h1>Histórico de atividades</h1><p class="view-intro">Acompanhe as ações realizadas pelos agentes da sua empresa.</p><div class="data-panel history-panel"><div class="activity-list" id="full-activity"><p class="empty-state">Carregando…</p></div></div></section>
 
     <section class="page-content alternate-view" id="settings-view" hidden><div class="overline">PREFERÊNCIAS</div><h1>Configurações</h1><p class="view-intro">Personalize o espaço de trabalho da sua empresa.</p>
       <form class="settings-grid" id="settings-form" novalidate>
@@ -184,10 +190,73 @@
         </div>
         <div class="settings-actions"><button type="button" class="ghost-button" id="reset-settings">Restaurar padrão</button><button type="submit" class="primary-button" id="save-settings">Salvar alterações</button><p class="settings-feedback" id="settings-feedback" role="status"></p></div>
       </form></section>
+
+    <section class="page-content alternate-view chat-view" id="chat-view" hidden>
+      <aside class="history" aria-label="Histórico de conversas">
+        <button class="primary-button" id="new-chat"><svg class="i"><use href="#i-plus"/></svg> Nova conversa</button>
+        <label class="search-box"><svg class="i"><use href="#i-search"/></svg><input id="conv-search" type="search" placeholder="Buscar conversas (Ctrl+K)"></label>
+        <div class="history-filters"><select id="conv-filter" aria-label="Filtrar conversas"><option value="all">Todas</option><option value="fav">Favoritas</option></select><button class="ghost-button" id="new-folder" title="Nova pasta">+ Pasta</button></div>
+        <div class="conv-list" id="conv-list"></div>
+      </aside>
+      <section class="chat-panel chat-main">
+        <div class="chat-head">
+          <div><div class="overline">CENTRAL DE COMANDO</div><h2 id="conv-title">Nova conversa</h2></div>
+          <div class="chat-tools">
+            <select id="agent-pick" aria-label="Agente"><option value="auto">Central (roteamento automático)</option><option value="marketing">Agente de Marketing</option><option value="finance">Agente Financeiro</option><option value="operations">Agente de Operações</option></select>
+            <button class="icon-button" id="conv-fav" title="Favoritar" hidden><svg class="i"><use href="#i-star"/></svg></button>
+            <select id="conv-folder" aria-label="Pasta" hidden><option value="">Sem pasta</option></select>
+            <button class="icon-button" id="conv-rename" title="Renomear" hidden>✎</button>
+            <button class="icon-button" id="conv-delete" title="Excluir" hidden>✕</button>
+          </div>
+        </div>
+        <div class="chat-agent" id="chat-agent" aria-live="polite"><span class="message-avatar"><svg class="i"><use href="#i-spark"/></svg></span><div><small>Atendendo agora</small><strong id="chat-agent-name">Neura · Assistente central</strong></div><span class="agent-status"><i></i> Online</span></div>
+        <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+        <div class="suggestions" id="chat-suggestions"></div>
+        <div class="file-previews" id="file-previews"></div>
+        <form class="chat-compose" id="chat-form">
+          <button type="button" class="icon-button" id="attach" title="Anexar arquivo"><svg class="i"><use href="#i-clip"/></svg></button>
+          <input type="file" id="file-input" multiple hidden accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,text/plain,text/csv,text/markdown,application/json,.docx,.xlsx">
+          <textarea id="chat-input" rows="1" maxlength="8000" placeholder="Digite uma solicitação… (Enter envia, Shift+Enter quebra linha)"></textarea>
+          <button type="submit" id="send-btn" aria-label="Enviar mensagem"><svg class="i"><use href="#i-up"/></svg></button>
+          <button type="button" id="stop-btn" aria-label="Parar geração" hidden><svg class="i"><use href="#i-stop"/></svg></button>
+        </form>
+        <div class="chat-caption">A IA pode cometer erros. Revise informações importantes. Atalhos: Ctrl+K buscar · Alt+N nova conversa · Esc parar.</div>
+      </section>
+    </section>
+
+    <section class="page-content alternate-view" id="memory-view" hidden><div class="overline">PERSONALIZAÇÃO</div><h1>Memória</h1><p class="view-intro">Preferências e contexto que os agentes usam nas suas respostas. Só você vê e controla esses dados.</p>
+      <div class="data-panel settings-panel">
+        <label class="switch"><span><strong>Usar memória nas respostas</strong><small>Desative para conversar sem contexto salvo.</small></span><input type="checkbox" id="use-memory" checked><i></i></label>
+        <form class="memory-form" id="memory-form"><input id="memory-input" maxlength="500" placeholder="Ex.: Prefiro relatórios em tabela; nosso público é B2B." required><button class="primary-button" type="submit">Adicionar</button></form>
+        <ul class="memory-list" id="memory-list"></ul>
+      </div></section>
+
+    <section class="page-content alternate-view" id="profile-view" hidden><div class="overline">CONTA</div><h1>Meu perfil</h1><p class="view-intro">Seus dados de acesso e identificação.</p>
+      <div class="settings-grid">
+        <form class="data-panel settings-panel" id="profile-form"><h2>Perfil</h2>
+          <div class="avatar-row"><div class="profile-avatar big" id="avatar-preview">?</div><label class="ghost-button">Trocar foto<input type="file" id="avatar-input" accept="image/png,image/jpeg,image/webp" hidden></label></div>
+          <label>Nome<input id="pf-name" maxlength="80" required></label>
+          <label>E-mail<input id="pf-email" type="email" required></label>
+          <button class="primary-button" type="submit">Salvar perfil</button><p class="settings-feedback" id="pf-msg" role="status"></p></form>
+        <form class="data-panel settings-panel" id="password-form"><h2>Segurança</h2>
+          <label>Nova senha<input id="pf-pass" type="password" minlength="8" autocomplete="new-password" required></label>
+          <button class="primary-button" type="submit">Alterar senha</button>
+          <button class="ghost-button" type="button" id="logout-all">Sair de todos os dispositivos</button><p class="settings-feedback" id="pw-msg" role="status"></p></form>
+      </div></section>
+
+    <section class="page-content alternate-view" id="admin-view" hidden><div class="overline">ADMINISTRAÇÃO</div><h1>Qualidade das respostas</h1><p class="view-intro">Avaliações reais dos usuários nos últimos 30 dias.</p>
+      <div class="summary-grid" id="admin-cards"></div>
+      <div class="data-grid"><section class="data-panel"><h2>Por agente</h2><div id="admin-agents"></div></section><section class="data-panel"><h2>Comentários recentes</h2><div id="admin-reasons"></div></section></div>
+      <section class="data-panel"><h2>Respostas mais aprovadas</h2><div id="admin-top"></div></section></section>
     <footer class="main-footer"><span>© 2026 Neura AI</span><span>Seu negócio, potencializado por inteligência artificial.</span></footer>
   </main>
   <div class="toast" id="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="api.js"></script>
   <script src="painel-i18n.js"></script>
   <script src="painel.js"></script>
+  <script src="chat.js"></script>
+  <script src="data.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-const views = ['overview','agents','dashboard','activity','settings'];
-const labels = {overview:'Visão geral',agents:'Meus agentes',dashboard:'Dashboard e dados',activity:'Histórico de atividades',settings:'Configurações'};
+const views = ['overview','agents','dashboard','chat','activity','settings','memory','profile','admin'];
+const labels = {overview:'Visão geral',agents:'Meus agentes',dashboard:'Dashboard e dados',activity:'Histórico de atividades',settings:'Configurações',chat:'Central de comando',memory:'Memória',profile:'Meu perfil',admin:'Administração'};
 const navButtons = document.querySelectorAll('.nav-item');
 function showView(name){
   views.forEach(v => { const el=document.getElementById(v+'-view'); if(el) el.hidden=v!==name; });
@@ -9,77 +9,10 @@ function showView(name){
 }
 navButtons.forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
-document.querySelectorAll('.agent-card[data-agent] .agent-open').forEach(b=>b.addEventListener('click',()=>{const agent=b.closest('.agent-card').querySelector('h3').textContent;showView('overview');document.getElementById('chat-input').value=t('Preciso de ajuda do {agent}: ',{agent});document.getElementById('chat-input').focus();}));
-document.querySelectorAll('[data-chat]').forEach(b=>b.addEventListener('click',()=>{showView('overview');document.getElementById('chat-input').value=t('Tenho uma solicitação para o setor de {s}: ',{s:t(b.dataset.chat)});document.getElementById('chat-input').focus();}));
-const form=document.getElementById('chat-form'), input=document.getElementById('chat-input'), messages=document.getElementById('chat-messages');
-function sendMessage(value){
-  const text=value.trim(); if(!text)return;
-  const user=document.createElement('div');user.className='message user';user.innerHTML='<div><span class="message-name">Você</span><p></p></div>';user.querySelector('p').textContent=text;messages.appendChild(user);
-  const spark='<div class="message-avatar"><svg class="i"><use href="#i-spark"/></svg></div>';
-  const typing=document.createElement('div');typing.className='message assistant typing';typing.setAttribute('aria-label',t('Neura está digitando'));typing.innerHTML=spark+'<div><span class="message-name">'+currentAgent()+'</span><p class="typing-dots"><i></i><i></i><i></i></p></div>';messages.appendChild(typing);
-  const answer=buildReply(text);
-  const reply=document.createElement('div');reply.className='message assistant';reply.innerHTML=spark+'<div><span class="message-name"></span></div>';
-  const body=reply.lastElementChild;
-  answer.parts.forEach(part=>{
-    if(Array.isArray(part)){const ul=document.createElement('ul');part.forEach(x=>{const li=document.createElement('li');li.textContent=t(x);ul.appendChild(li);});body.appendChild(ul);}
-    else{const p=document.createElement('p');p.textContent=t(part);body.appendChild(p);}
-  });
-  setTimeout(()=>{if(answer.agent)setAgent(answer.agent);reply.querySelector('.message-name').textContent=currentAgent();typing.replaceWith(reply);messages.scrollTop=messages.scrollHeight;},700+Math.min(text.length*8,900));
-  messages.querySelector('.suggestions')?.remove();input.value='';messages.scrollTop=messages.scrollHeight;
-}
-// Destaca o agente que está atendendo na central de comando
-const agentName=document.getElementById('chat-agent-name');
-function currentAgent(){return agentName?.textContent||t('Neura · Assistente central');}
-function setAgent(name){if(!agentName)return;agentName.textContent=name;const box=document.getElementById('chat-agent');box.classList.remove('switched');void box.offsetWidth;box.classList.add('switched');}
-document.querySelectorAll('.agent-card[data-agent] .agent-open').forEach(b=>b.addEventListener('click',()=>setAgent(b.closest('.agent-card').querySelector('h3').textContent)));
-document.querySelectorAll('[data-chat]').forEach(b=>b.addEventListener('click',()=>setAgent(b.closest('.agent-card').querySelector('h3').textContent)));
-form.addEventListener('submit',e=>{e.preventDefault();sendMessage(input.value)});
-document.querySelectorAll('.suggestions button').forEach(b=>b.addEventListener('click',()=>sendMessage(b.textContent)));
-document.getElementById('new-task').addEventListener('click',()=>{input.focus();document.querySelector('.chat-panel').scrollIntoView({behavior:'smooth',block:'center'});});
-
-/* ---------- Respostas do chat (demonstração, sem IA conectada) ---------- */
-const AGENTS={central:'Neura · Assistente central',marketing:'Agente de Marketing',finance:'Agente Financeiro',operations:'Agente de Operações'};
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
-const firstName=()=>(settings.admin||'Levi').split(' ')[0];
-const INTENTS=[
-  {keys:['oi','ola','bom dia','boa tarde','boa noite','e ai','tudo bem','hi','hello','hey','good morning','good afternoon','good evening','hola','buenos dias','buenas tardes','buenas noches'],reply:()=>({parts:[t(pick(['Olá, {name}! Tudo pronto por aqui. Quer começar por um resumo da empresa ou por uma tarefa específica?','Oi, {name}! Seus três agentes estão online. Me diga o que precisa e eu encaminho para o setor certo.']),{name:firstName()})]})},
-  {keys:['obrigad','valeu','perfeito','otimo','thank','thanks','great','gracias','perfecto'],reply:()=>({parts:[pick(['Por nada! Se precisar de mais alguma coisa, é só pedir.','Disponha! Continuo por aqui acompanhando as tarefas.'])]})},
-  {keys:['o que voce faz','como funciona','ajuda','pode fazer','help','what can you','how does','ayuda','que puedes','como funciona'],reply:()=>({parts:['Posso ajudar com três frentes:',['Marketing: ideias de conteúdo, campanhas e análise de redes sociais.','Financeiro: relatórios, indicadores e organização de custos.','Operações: mapeamento de processos, prazos e gargalos.'],'Escreva sua solicitação e eu direciono para o agente responsável.']})},
-  {keys:['resumo','resuma','visao geral','panorama','empresa','summary','summarize','overview','company','resumen','resume'],reply:()=>({parts:[t('Aqui está um resumo da {company} nesta semana:',{company:settings.company||'Acme Company'}),['128 tarefas concluídas, 18,4% a mais que no mês passado.','42h30 de trabalho poupadas pela equipe de agentes.','76% dos processos mapeados já estão automatizados.','1 item de Operações aguardando sua revisão.'],'Quer que eu detalhe algum desses pontos?']})},
-  {keys:['tarefa','pendente','pendencia','prioridade','analise','task','pending','priorit','analyze','analyse','tarea','analiza'],reply:()=>({parts:['Analisei as tarefas em andamento:',['Concluídas hoje: 3 (Marketing, Financeiro e Operações).','Aguardando revisão: "2 etapas otimizáveis" no fluxo de Operações.','Próxima entrega: calendário de conteúdo da semana que vem.'],'Sugiro começar pela revisão de Operações, que está bloqueando a próxima etapa.']})},
-  {keys:['campanha','marketing','post','rede social','redes sociais','conteudo','instagram','anuncio','lancamento','publico','campaign','social','content','advert','launch','campana','contenido','publicacion'],agent:'marketing',reply:()=>({parts:['Montei uma proposta inicial de campanha:',['Objetivo: aumentar o reconhecimento da marca em 30 dias.','Canais: Instagram, LinkedIn e e-mail para a base atual.','Conteúdo: 3 posts por semana + 1 vídeo curto com bastidores.','Métrica principal: alcance e taxa de cliques.'],pick(['Quer que eu escreva os textos dos primeiros posts?','Posso montar o calendário dia a dia, se quiser.'])]})},
-  {keys:['financ','relatorio','custo','despesa','receita','orcamento','caixa','fatura','lucro','gasto','finance','report','cost','expense','revenue','budget','cash','invoice','profit','spend','finanza','informe','costo','ingreso','presupuesto'],agent:'finance',reply:()=>({parts:['Preparei um panorama financeiro (dados ilustrativos):',['Receita do mês: dentro da meta, com leve alta em relação ao anterior.','Maiores despesas: folha, ferramentas e marketing.','Ponto de atenção: assinaturas de software sem uso há 60 dias.'],pick(['Posso gerar o relatório completo em formato de tabela.','Quer que eu sugira onde cortar custos primeiro?'])]})},
-  {keys:['processo','operac','fluxo','otimiz','prazo','estoque','logistica','gargalo','rotina','produtividade','process','operation','workflow','optimi','deadline','stock','inventory','bottleneck','proceso','operacion','flujo','plazo','inventario'],agent:'operations',reply:()=>({parts:['Revisei os processos da operação:',['Gargalo principal: aprovação manual de pedidos (média de 2 dias).','Oportunidade: automatizar o envio de confirmações aos clientes.','Etapas redundantes: 2 conferências repetidas no mesmo fluxo.'],'Se aplicarmos essas mudanças, o tempo de ciclo pode cair cerca de 25%.']})},
-];
-const FALLBACK=[
-  x=>({parts:[t('Entendi: "{text}". Vou organizar essa solicitação e direcionar para o setor mais adequado.',{text:x}),'Pode me dar mais detalhes, como prazo e objetivo? Assim a resposta fica mais precisa.']}),
-  ()=>({parts:['Boa pergunta! Para te ajudar melhor, me conte se isso envolve marketing, finanças ou operações.','Enquanto isso, já registrei a solicitação no histórico.']}),
-  ()=>({parts:['Recebido! Vou quebrar isso em etapas:',['Entender o objetivo e o prazo.','Reunir as informações disponíveis.','Entregar uma proposta para você revisar.'],'Quer acrescentar algum detalhe antes de começarmos?']}),
-];
-const TONE_END={Formal:'Fico à disposição para os próximos passos.','Descontraído':'Bora? 🚀'};
-function buildReply(text){
-  const q=norm(text);
-  // Setores têm prioridade; saudações por último (ex.: "bom dia, crie uma campanha")
-  const order=[...INTENTS.filter(i=>i.agent),...INTENTS.filter(i=>!i.agent).reverse()];
-  const intent=order.find(i=>i.keys.some(k=>new RegExp('(^|[^a-z])'+k).test(q)));
-  const res=intent?intent.reply():pick(FALLBACK)(text.length>80?text.slice(0,77)+'…':text);
-  const active=currentAgent();
-  if(intent?.agent){
-    const target=t(AGENTS[intent.agent]);
-    if(settings[`agent-${intent.agent}`]===false){res.parts=[t('O {agent} está pausado nas configurações. Ative-o para que ele possa assumir essa demanda.',{agent:target})];}
-    else if(active!==target){res.agent=target;res.parts.unshift(t('Encaminhei sua solicitação para o {agent}.',{agent:target}));}
-  }
-  if(TONE_END[settings.tone])res.parts.push(t(TONE_END[settings.tone]));
-  return res;
-}
-
+document.querySelectorAll('.agent-card[data-agent] .agent-open').forEach(b=>b.addEventListener('click',()=>openChat(b.closest('.agent-card').dataset.agent)));
+document.querySelectorAll('[data-chat]').forEach(b=>b.addEventListener('click',()=>openChat({marketing:'marketing',financeiro:'finance','operações':'operations'}[b.dataset.chat])));
 /* ---------- Dashboard interativo (dados ilustrativos) ---------- */
-const PERIODS={
-  7:{label:'Últimos 7 dias',cmp:'vs. 7 dias anteriores',labels:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],series:[[18,22,16,27,24,19,28],[11,14,19,15,21,12,17],[8,12,10,13,15,9,12]],delta:'+12%',rate:94.2,hours:'42h'},
-  30:{label:'Últimos 30 dias',cmp:'vs. 30 dias anteriores',labels:['Sem 1','Sem 2','Sem 3','Sem 4'],series:[[112,128,119,146],[84,92,105,98],[61,72,66,80]],delta:'+8,6%',rate:92.7,hours:'176h'},
-  90:{label:'Últimos 90 dias',cmp:'vs. trimestre anterior',labels:['Set','Out','Nov'],series:[[402,455,505],[318,346,379],[228,251,279]],delta:'+21,3%',rate:91.5,hours:'512h'},
-};
+const PERIODS={};
 const SERIES_NAMES=['Marketing','Financeiro','Operações'];
 const SERIES_COLORS=['var(--mkt)','var(--fin)','var(--ops)'];
 const visible=[true,true,true];
@@ -89,7 +22,7 @@ const chartArea=document.getElementById('chart-area'),chartY=document.getElement
 function niceMax(v){const raw=v/4,mag=10**Math.floor(Math.log10(raw)),n=raw/mag;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*mag*4;}
 function renderDashboard(){
   if(!chartArea)return;
-  const d=PERIODS[period];
+  const d=PERIODS[period];if(!d)return;
   const totals=d.series.map(s=>s.reduce((a,b)=>a+b,0));
   const total=totals.reduce((a,b)=>a+b,0);
   document.getElementById('m-total').textContent=fmt(total);
@@ -128,7 +61,7 @@ function renderDashboard(){
   document.querySelectorAll('#distribution [data-series]').forEach(b=>{const i=+b.dataset.series;b.querySelector('b').textContent=visible[i]?Math.round(totals[i]/visTotal*100)+'%':'—';b.classList.toggle('off',!visible[i]);b.setAttribute('aria-pressed',String(visible[i]));});
   document.querySelectorAll('.legend-toggle').forEach(b=>b.setAttribute('aria-pressed',String(visible[+b.dataset.series])));
 }
-document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>{period=b.dataset.period;document.querySelectorAll('[data-period]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderDashboard();}));
+document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>{period=b.dataset.period;document.querySelectorAll('[data-period]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));loadDashboard();}));
 document.querySelectorAll('.legend-toggle,#distribution [data-series]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.series;if(visible[i]&&visible.filter(Boolean).length===1)return;visible[i]=!visible[i];renderDashboard();}));
 renderDashboard();
 
@@ -143,7 +76,7 @@ function readForm(){const s={};[...settingsForm.elements].forEach(e=>{if(!e.name
 const initials=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'?';
 function applySettings(){
   const changed=setLanguage(settings.lang);
-  if(changed){const bc=document.getElementById('breadcrumb-current');bc.textContent=retranslate(bc.textContent);if(agentName)agentName.textContent=retranslate(agentName.textContent);}
+  if(changed){const bc=document.getElementById('breadcrumb-current');bc.textContent=retranslate(bc.textContent);}
   const company=settings.company||'Acme Company',admin=settings.admin||'Levi Bentes';
   document.querySelector('.company-switch strong').textContent=company;
   document.querySelector('.company-avatar').textContent=initials(company);
@@ -155,7 +88,6 @@ function applySettings(){
   document.querySelector('.welcome-row h1').textContent=`${t(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')}, ${admin.split(' ')[0]}`;
   const date=new Date().toLocaleDateString(locale(),{weekday:'long',day:'2-digit',month:'long'});
   document.querySelector('.welcome-row .overline').textContent=date;
-  const welcome=document.querySelector('#chat-messages .message.assistant p');if(welcome)welcome.textContent=t('Olá, {name}! Sou o ponto de contato entre você e seus agentes. O que precisamos resolver hoje?',{name:admin.split(' ')[0]});
   // Agentes pausados
   let active=0;
   [['marketing','sector-marketing'],['finance','sector-finance'],['operations','sector-operations']].forEach(([key,cls])=>{
@@ -176,7 +108,7 @@ settingsForm?.addEventListener('submit',e=>{
   if(!s.company||!s.admin){flash(t('Preencha o nome da empresa e do administrador.'),true);settingsForm.querySelector(s.company?'#set-admin':'#set-company').focus();return;}
   if(s.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email)){flash(t('Digite um e-mail válido, como nome@empresa.com.br.'),true);settingsForm.querySelector('#set-email').focus();return;}
   settings=s;try{localStorage.setItem('neura-settings',JSON.stringify(s));}catch(err){}
-  applySettings();flash(t('Alterações salvas neste navegador.'));
+  applySettings();saveSettingsRemote(s);flash(t('Alterações salvas.'));
 });
 document.getElementById('reset-settings')?.addEventListener('click',()=>{settings={...DEFAULTS};try{localStorage.removeItem('neura-settings');}catch(e){}fillForm();applySettings();flash(t('Configurações restauradas para o padrão.'));});
 // Idioma muda na hora, sem precisar salvar o restante do formulário
