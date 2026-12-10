@@ -18,6 +18,56 @@ const TONES: Record<string, string> = { Formal: "Use tom formal e profissional."
 const TEXT_TYPES = /^(text\/|application\/(json|csv|xml))/;
 const MAX_INPUT = 8000;
 
+
+// Modo demonstração: sem ANTHROPIC_API_KEY, responde com textos programados (salvos no banco como conversa real)
+const DEMO = !Deno.env.get("ANTHROPIC_API_KEY");
+const DEMO_TEXT: Record<string, (q: string) => string> = {
+  marketing: () => `## Proposta de campanha
+- **Objetivo:** aumentar o reconhecimento da marca em 30 dias.
+- **Canais:** Instagram, LinkedIn e e-mail para a base atual.
+- **Conteúdo:** 3 posts por semana + 1 vídeo curto de bastidores.
+- **Métrica principal:** alcance e taxa de cliques.
+
+**Próximos passos**
+1. Definir o público prioritário
+2. Escrever os textos dos 3 primeiros posts
+3. Montar o calendário do mês`,
+  finance: () => `## Panorama financeiro
+- **Receitas:** organize por produto/serviço para ver o que mais contribui.
+- **Custos fixos:** folha, ferramentas e aluguel — revise assinaturas sem uso.
+- **Fluxo de caixa:** projete 90 dias com entradas e saídas previstas.
+
+**Próximos passos**
+1. Enviar a planilha de receitas e despesas
+2. Definir metas mensais
+3. Agendar revisão quinzenal`,
+  operations: () => `## Diagnóstico de processos
+- **Gargalo comum:** aprovações manuais que travam o fluxo.
+- **Oportunidade:** automatizar confirmações e lembretes para clientes.
+- **Padronização:** checklists para tarefas que se repetem.
+
+**Próximos passos**
+1. Listar as etapas do processo atual
+2. Marcar onde há espera ou retrabalho
+3. Escolher uma etapa para automatizar primeiro`,
+  central: (q) => `Recebi sua solicitação: **"${q.slice(0, 120)}"**.
+
+Posso direcionar para:
+- **Marketing:** conteúdo, campanhas e redes sociais
+- **Financeiro:** relatórios, custos e indicadores
+- **Operações:** processos, prazos e produtividade
+
+**Próximos passos**
+1. Diga qual setor envolve sua demanda
+2. Informe prazo e objetivo
+3. Anexe arquivos de apoio, se tiver`,
+};
+const demoReply = (primary: string, team: string[], q: string) =>
+  (team.length > 1 ? team.map((k) => DEMO_TEXT[k](q)).join(`
+
+`) : DEMO_TEXT[primary](q)) + `
+
+_Resposta de demonstração — a IA ainda não está conectada._`;
 const sse = (o: unknown) => new TextEncoder().encode(`data: ${JSON.stringify(o)}\n\n`);
 const fail = (status: number, error: string) => new Response(JSON.stringify({ error }), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
@@ -96,14 +146,21 @@ ${memories?.length ? `Preferências e contexto salvos pelo usuário (use quando 
 Nunca invente números da empresa: se faltar dado, peça ou deixe claro que é uma estimativa.`;
 
   const messages: Anthropic.MessageParam[] = [...(history ?? []).reverse().map((m) => ({ role: m.role as "user" | "assistant", content: m.content })), { role: "user", content: blocks }];
-  const client = new Anthropic(); // lê ANTHROPIC_API_KEY
+  const client = DEMO ? null : new Anthropic(); // lê ANTHROPIC_API_KEY
   const started = Date.now();
 
   const stream = new ReadableStream({
     async start(ctrl) {
       let text = "", status = "done", usage = { input_tokens: 0, output_tokens: 0 };
       ctrl.enqueue(sse({ type: "meta", conversation_id: convId, agent: primary, team }));
-      const ai = client.beta.messages.stream({
+      if (DEMO) {
+        for (const w of demoReply(primary, team, content || "anexo").split(/(?<= )/)) {
+          if (req.signal.aborted) { status = "stopped"; break; }
+          text += w; ctrl.enqueue(sse({ type: "text", text: w }));
+          await new Promise((r) => setTimeout(r, 25));
+        }
+      } else {
+      const ai = client!.beta.messages.stream({
         model: "claude-opus-5-5",
         max_tokens: 8000,
         output_config: { effort: "low" },
@@ -121,6 +178,7 @@ Nunca invente números da empresa: se faltar dado, peça ou deixe claro que é u
       } catch (e) {
         status = req.signal.aborted ? "stopped" : "error";
         if (status === "error") { console.error(e); ctrl.enqueue(sse({ type: "error", error: "ai_unavailable" })); }
+      }
       }
       const { data: saved } = await admin.from("messages").insert({
         conversation_id: convId, user_id: user.id, role: "assistant", agent: primary, content: text || "(sem resposta)",

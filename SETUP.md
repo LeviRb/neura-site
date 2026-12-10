@@ -8,7 +8,7 @@ O site continua estático (GitHub Pages). Login, dados, anexos e a IA rodam no S
    A anon key pode ficar no frontend: o acesso é limitado pelas políticas RLS. **Nunca** use a `service_role` no site.
 4. **Autenticação:** em *Authentication › URL Configuration*, defina *Site URL* = `https://levirb.github.io/neura-site/pag/painel.html`
    e adicione em *Redirect URLs*: `https://levirb.github.io/neura-site/pag/*` e `http://localhost:5510/pag/*`.
-5. **IA (Edge Function):** com a Supabase CLI instalada:
+5. **IA (Edge Function):** sem `ANTHROPIC_API_KEY` a função roda em modo demonstração (respostas programadas, salvas no banco). com a Supabase CLI instalada:
    ```
    supabase login
    supabase link --project-ref SEU_PROJECT_REF
